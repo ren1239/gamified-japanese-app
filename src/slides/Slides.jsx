@@ -3,6 +3,7 @@ import Mascot from '../components/Mascot'
 import Icon from '../components/Icon'
 import VocabIcon from '../components/VocabIcon'
 import { furiganaSegments } from '../utils/romaji'
+import { canSpeak, speakJapanese } from '../utils/speech'
 import { buildDeck } from './buildDeck'
 import './slides.css'
 
@@ -155,6 +156,12 @@ function ExamplesSlide({ slide, step, furi }) {
       <div className="examples">
         {point.examples.map((e, i) => (
           <div className={`example card ${i < step ? 'shown' : ''}`} key={e.jp}>
+            {canSpeak && (
+              // Read aloud with the device's Japanese voice (Settings → Voice); a button, so the click doesn't advance
+              <button type="button" className="ex-play" onClick={() => speakJapanese(e.jp.replace(MARKS, '$1$2'))} disabled={i >= step} aria-label={`Play: ${e.jp.replace(MARKS, '$1$2')}`}>
+                <Icon name="speaker" size={30} />
+              </button>
+            )}
             <div className="ex-text">
               <p className="ex-jp"><Furi text={e.jp} furi={furi} /></p>
               <p className="ex-en">{e.en}</p>

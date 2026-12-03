@@ -100,6 +100,13 @@
 .sl-viewport .example { display: flex; align-items: center; gap: 24px; padding: 8px 26px 10px; opacity: 0.12; transition: opacity 0.25s, transform 0.25s; transform: translateY(4px); }
 .sl-viewport .example.shown { opacity: 1; transform: none; }
 .sl-viewport .ex-text { flex: 1; min-width: 0; }
+.sl-viewport .ex-play {
+  flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--primary); background: var(--primary-tint); box-shadow: 0 4px 0 var(--primary-glow); transition: transform 0.1s, filter 0.15s;
+}
+.sl-viewport .ex-play:hover:not(:disabled) { filter: brightness(1.08); }
+.sl-viewport .ex-play:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-glow); }
+.sl-viewport .ex-play:disabled { cursor: default; }
 .sl-viewport .ex-jp { margin: 0; font-size: 34px; font-weight: 800; color: var(--text); line-height: 1.55; }
 .sl-viewport .ex-en { margin: 0; font-size: 21px; font-weight: 700; color: var(--text-muted); }
 
